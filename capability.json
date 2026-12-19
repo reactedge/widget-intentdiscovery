@@ -1,10 +1,36 @@
 {
   "id": "intentdiscovery",
   "widget": "intentdiscovery",
-  "description": "",
+  "description": "Help shoppers discover products through natural language, guided product attribute selection and AI-assisted recommendations with individual match scores and explanations.",
+  "useCases": [
+    "Display the product discovery experience only for categories enabled in the contract.",
+    "Retrieve the available product attributes for the current Magento category.",
+    "Allow integrators to exclude product attributes from the discovery experience through the contract.",
+    "Display product attributes in the preferred order defined in the contract.",
+    "Display customised attribute labels when provided in the contract.",
+    "Allow shoppers to describe their purchasing needs in their own words.",
+    "Allow shoppers to explore the available product attributes.",
+    "Allow shoppers to select their preferred values for individual product attributes.",
+    "Allow shoppers to refine their preferred price range when the price attribute is available.",
+    "Update the available product attributes according to the shopper's current selections.",
+    "Allow shoppers to expand and collapse the list of available product attributes.",
+    "Allow shoppers to reuse their previous product preferences within the same category.",
+    "Allow shoppers to request AI-assisted product recommendations based on their expressed needs and selected preferences.",
+    "Indicate when product recommendations are being prepared.",
+    "Display recommended products with their names, images and prices when available.",
+    "Display the match percentage and explanation supplied for each recommended product.",
+    "Allow shoppers to expand and collapse the list of recommended products.",
+    "Allow shoppers to visit the corresponding product page when a product URL is available.",
+    "Supply existing product recommendations when requested by another component."
+  ],
   "signals": {
-    "consumes": [],
-    "emits": []
+    "consumes": [
+      "reactedge:request-recommendations"
+    ],
+    "emits": [
+      "reactedge:recommendations",
+      "reactedge:widget-rendered"
+    ]
   },
   "runtime": {
     "rendering": [
