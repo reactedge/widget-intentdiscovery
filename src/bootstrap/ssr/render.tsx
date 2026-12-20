@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import type { ReactEdgeRuntimeConfig } from "../config/Config.ts";
-import { WidgetComponent } from "../widget-ssr-component.tsx";
+import { WidgetComponent } from "./WidgetComponent.tsx";
 import type { MagentoLayeredNavigation } from "../../types/domain/layered-data.types.ts"
 import type { CategoryData } from "../../types/infra/magento/category.types.ts";
 
