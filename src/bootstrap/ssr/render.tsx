@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server';
-import { WIDGET_ID } from "../config/Config.ts";
-import { WidgetView } from "../view/WidgetView.tsx";
+import type { ReactEdgeRuntimeConfig } from "../config/Config.ts";
+import { WidgetComponent } from "./WidgetComponent.tsx";
 import type { MagentoLayeredNavigation } from "../../types/domain/layered-data.types.ts"
 import type { CategoryData } from "../../types/infra/magento/category.types.ts";
 
@@ -9,11 +9,9 @@ export interface BootstrapData {
     layeredData: MagentoLayeredNavigation | null
 }
 
-export const renderHtml = (config: unknown, runtime: unknown, bootstrap: BootstrapData): string => {
+export const renderHtml = (config: unknown, runtime: ReactEdgeRuntimeConfig, bootstrap: BootstrapData): string => {
     return renderToString(
-        <div className={`reactedge-${WIDGET_ID}`}>
-            <WidgetView contract={config} runtime={runtime} bootstrap={bootstrap} />
-        </div>
+        <WidgetComponent contract={config} runtime={runtime} bootstrap={bootstrap} />
     );
 };
 

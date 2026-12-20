@@ -1,26 +1,23 @@
+import type { PreviewProps } from "../../../api/types/ssr.js";
 import { readWidgetConfig } from "../config/Config.ts";
-import { SystemStateProvider } from "../../state/System/SystemStateProvider.tsx";
-import { TranslationStateProvider } from "../../state/Translation/TranslationStateProvider.tsx";
-import { IntentLookup } from "../../components/IntentLookup.tsx";
+import { resolveIntentCategory } from "../../lib/category.ts";
 
-type Props = {
-    contract: unknown;
-    bootstrap: unknown;
-    runtime: unknown;
-};
+export function WidgetView({ contract, runtime, bootstrap }: PreviewProps) {
+    const { data } = readWidgetConfig(contract, bootstrap, runtime);
+    const category = resolveIntentCategory(runtime.context.category, data.enabledCategories);
+    if (!category || !bootstrap?.categoryData || !bootstrap.layeredData) return null;
 
-export const WidgetView = ({ contract, runtime, bootstrap }: Props) => {
-
-    const config = readWidgetConfig(contract, bootstrap, runtime);
-
-    if (!config) return null;
-
-    return <SystemStateProvider config={config.integrations} runtime={config.runtime}>
-        <TranslationStateProvider translations={config.translations}>
-            <div className="intent-widget-container">
-                <IntentLookup config={config} />
-            </div>
-        </TranslationStateProvider>
-    </SystemStateProvider>
-};
-
+    const { attributes, totalCount } = bootstrap.layeredData;
+    return (
+        <section className="intent-widget-container">
+            <h2>{bootstrap.categoryData.name} ({totalCount})</h2>
+            {attributes?.length ? (
+                <ul>
+                    {attributes.map(({ code, label }) => (
+                        <li key={code}>{data.labelMap?.[code] ?? label}</li>
+                    ))}
+                </ul>
+            ) : null}
+        </section>
+    );
+}
