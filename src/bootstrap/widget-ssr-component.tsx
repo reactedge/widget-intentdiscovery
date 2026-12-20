@@ -1,29 +1,11 @@
+import type { PreviewProps } from "../../api/types/ssr.js";
 import { WIDGET_ID } from "./config/Config.ts";
-import type { BootstrapData } from "./ssr/render.tsx";
 import { WidgetView } from "./view/WidgetView.tsx";
 
-interface WidgetRootProps {
-    contract: unknown;
-    hostElement?: HTMLElement;
-}
-
-export function WidgetComponent({
-    contract
-}: WidgetRootProps) {
-    const runtime = {
-        rendering: {
-            userAgent: 'desktop'
-        }
-    }
-
-    const bootstrapData: BootstrapData = {
-        categoryData: null,
-        layeredData: null
-    }
-
+export function WidgetComponent(props: PreviewProps) {
     return (
-        <div className={`reactedge-${WIDGET_ID}`}>
-            <WidgetView contract={contract} runtime={runtime} bootstrap={bootstrapData} />
+        <div data-reactedge-ssr className={`reactedge-${WIDGET_ID}`}>
+            <WidgetView {...props} />
         </div>
     );
 }
