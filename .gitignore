@@ -26,3 +26,5 @@ __pycache__
 *.pyd
 
 playwright-report
+
+dist/
